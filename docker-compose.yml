@@ -1,0 +1,19 @@
+services:
+  squid:
+    image: ubuntu/squid:latest
+    container_name: vpn-http-proxy
+    ports:
+      - "0.0.0.0:3128:3128"
+    volumes:
+      - ./config/squid.conf:/etc/squid/squid.conf:ro
+    restart: unless-stopped
+
+  socks5:
+    image: serjs/go-socks5-proxy:latest
+    container_name: vpn-socks5-proxy
+    ports:
+      - "0.0.0.0:1080:1080"
+    environment:
+      - PROXY_PORT=1080
+      - REQUIRE_AUTH=false
+    restart: unless-stopped
