@@ -1,11 +1,13 @@
 services:
-  squid:
-    image: ubuntu/squid:latest
+  tinyproxy:
+    build:
+      context: .
+      dockerfile: Dockerfile.tinyproxy
     container_name: vpn-http-proxy
     ports:
       - "0.0.0.0:3128:3128"
     volumes:
-      - ./config/squid.conf:/etc/squid/squid.conf:ro
+      - ./config/tinyproxy.conf:/etc/tinyproxy/tinyproxy.conf:ro
     restart: unless-stopped
 
   socks5:

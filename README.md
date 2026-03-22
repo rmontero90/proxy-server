@@ -71,9 +71,9 @@ curl --socks5 192.168.0.106:1080 https://example.com
 ## Logs
 
 ```bash
-# SOCKS5 logs (stdout)
+# SOCKS5 logs
 docker compose logs -f socks5
 
-# Squid access log (inside container)
-docker exec vpn-http-proxy tail -f /var/log/squid/access.log
+# HTTP proxy logs
+docker exec vpn-http-proxy tail -f /var/log/tinyproxy/tinyproxy.log
 ```
